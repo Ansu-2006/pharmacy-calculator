@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f6">
+  <meta name="description" content="Search public FDA drug-label information in PharmaDesk.">
+  <title>Drug Reference | PharmaDesk</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="drug-reference.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html#home" aria-label="PharmaDesk home">
+      <img src="images/logo.png" alt="" width="42" height="42">
+      <span class="brand-copy">
+        <strong>PharmaDesk</strong>
+        <span>PHARMACY CALCULATOR</span>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link" href="index.html#inventory" target="_self">Dashboard</a>
+      <a class="nav-link" href="cart.html" target="_self">Cart</a>
+      <a class="nav-link active" href="drug-reference.html" target="_self" aria-current="page">Drug reference</a>
+    </nav>
+    <div class="student-chip">
+      <span class="avatar" aria-hidden="true">AP</span>
+      <span>
+        <strong>Ansh Purohit</strong>
+        <small>Roll no. 05</small>
+      </span>
+    </div>
+  </header>
+
+  <main class="reference-page-shell">
+    <div class="cart-page-intro">
+      <div>
+        <p class="eyebrow">PUBLIC FDA DATA</p>
+        <h1>Drug reference</h1>
+        <p class="welcome-copy">Search public drug-label information for reference.</p>
+      </div>
+    </div>
+
+    <section class="panel reference-panel reference-page-panel" aria-labelledby="reference-title">
+      <div class="reference-heading">
+        <div class="reference-icon" aria-hidden="true">✚</div>
+        <div>
+          <p class="eyebrow">OPENFDA LABEL LOOKUP</p>
+          <h2 id="reference-title">Find a drug label</h2>
+        </div>
+      </div>
+      <p class="reference-copy">
+        Search brand names such as aspirin. Results are sourced from the U.S. FDA openFDA
+        service and are informational only, not medical advice.
+      </p>
+      <form id="drug-search-form" class="drug-search-form">
+        <label class="visually-hidden" for="drug-query">Search drug label</label>
+        <input id="drug-query" type="search" value="aspirin" maxlength="60" placeholder="Enter a drug or brand name"
+          required>
+        <button class="button button-dark" type="submit">Search</button>
+      </form>
+      <div id="api-status" class="api-status" role="status" aria-live="polite">
+        Loading public FDA data...
+      </div>
+      <div id="drug-results" class="drug-results"></div>
+      <p class="data-source">
+        Source:
+        <a href="https://open.fda.gov/" target="_blank" rel="noreferrer">openFDA</a>
+      </p>
+    </section>
+    <p class="reference-disclaimer">
+      Always consult a licensed healthcare professional for advice about medication use.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="index.html#home">
+      PharmaDesk <span>· PA2 Interactive JavaScript App</span>
+    </a>
+    <span>
+      Created by <strong>Ansh Purohit</strong>
+      <span class="footer-separator">|</span> Roll no. 05
+    </span>
+  </footer>
+  <noscript>
+    <p class="noscript-message">Please enable JavaScript to search public drug labels.</p>
+  </noscript>
+</body>
+
+</html>

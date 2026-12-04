@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f6">
+  <meta name="description" content="A student-built pharmacy inventory and bill calculator.">
+  <title>PharmaDesk | Pharmacy Calculator</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="PharmaDesk home">
+      <img src="images/logo.png" alt="" width="42" height="42">
+      <span class="brand-copy">
+        <strong>PharmaDesk</strong>
+        <span>PHARMACY CALCULATOR</span>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="index.html#inventory" target="_self">Dashboard</a>
+      <a class="nav-link" href="cart.html" target="_self">Cart</a>
+      <a class="nav-link" href="drug-reference.html" target="_self">Drug reference</a>
+    </nav>
+    <div class="student-chip">
+      <span class="avatar" aria-hidden="true">AP</span>
+      <span>
+        <strong>Ansh Purohit</strong>
+        <small>Roll no. 05</small>
+      </span>
+    </div>
+  </header>
+
+  <main id="home" class="page-shell">
+    <section class="welcome-row" aria-labelledby="welcome-title">
+      <div>
+        <p class="eyebrow"><span class="status-dot"></span> YOUR PHARMACY WORKSPACE</p>
+        <h1 id="welcome-title">Good day, Ansh <span aria-hidden="true">✦</span></h1>
+        <p class="welcome-copy">
+          Keep your items organized and calculate a clear, accurate bill.
+        </p>
+      </div>
+      <div class="date-pill">
+        <span aria-hidden="true">▦</span>
+        <span id="today-date"></span>
+      </div>
+    </section>
+
+    <section class="summary-grid" aria-label="Inventory summary">
+      <article class="summary-card">
+        <div class="summary-icon icon-mint" aria-hidden="true">▤</div>
+        <div>
+          <p>Items in list</p>
+          <strong id="item-count">0</strong>
+          <span class="summary-note">Unique products</span>
+        </div>
+        <span class="card-mark" aria-hidden="true">↗</span>
+      </article>
+      <article class="summary-card">
+        <div class="summary-icon icon-blue" aria-hidden="true">＋</div>
+        <div>
+          <p>Total units</p>
+          <strong id="unit-count">0</strong>
+          <span class="summary-note">Across all items</span>
+        </div>
+        <span class="card-mark" aria-hidden="true">↗</span>
+      </article>
+      <article class="summary-card total-card">
+        <div class="summary-icon icon-dark" aria-hidden="true">₹</div>
+        <div>
+          <p>Estimated bill</p>
+          <strong id="bill-total">₹0.00</strong>
+          <span class="summary-note">Based on quantity × price</span>
+        </div>
+        <span class="card-mark" aria-hidden="true">↗</span>
+      </article>
+    </section>
+
+    <div class="content-grid">
+      <section id="inventory" class="panel inventory-panel" aria-labelledby="inventory-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">BILLING WORKSPACE</p>
+            <h2 id="inventory-title">Pharmacy items</h2>
+            <p class="panel-subtitle">Add products to calculate an estimated bill.</p>
+          </div>
+          <span class="live-badge"><span></span> LIVE TOTAL</span>
+        </div>
+
+        <form id="item-form" novalidate>
+          <div class="form-grid">
+            <label class="field field-name" for="item-name">
+              Product name <span class="required">*</span>
+              <input id="item-name" name="name" type="text" maxlength="70" placeholder="e.g. Vitamin C tablets"
+                autocomplete="off" required aria-describedby="name-error">
+              <span class="field-error" id="name-error"></span>
+            </label>
+            <label class="field" for="item-price">
+              Unit price (₹) <span class="required">*</span>
+              <input id="item-price" name="price" type="number" min="0.01" max="1000000" step="0.01" placeholder="0.00"
+                required aria-describedby="price-error">
+              <span class="field-error" id="price-error"></span>
+            </label>
+            <label class="field" for="item-quantity">
+              Quantity <span class="required">*</span>
+              <input id="item-quantity" name="quantity" type="number" min="1" max="999" step="1" value="1" required
+                aria-describedby="quantity-error">
+              <span class="field-error" id="quantity-error"></span>
+            </label>
+          </div>
+          <div class="form-actions">
+            <p class="form-hint">
+              <span aria-hidden="true">ⓘ</span>
+              Prices are for calculation only; confirm actual pharmacy pricing.
+            </p>
+            <button class="button button-primary" type="submit">
+              <span aria-hidden="true">＋</span> Add item
+            </button>
+          </div>
+          <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+
+      </section>
+      <aside class="side-column">
+        <section class="panel profile-panel" aria-labelledby="profile-title">
+          <div class="profile-top">
+            <div class="profile-emblem" aria-hidden="true">AP</div>
+            <span class="profile-label">STUDENT PROJECT</span>
+          </div>
+          <p class="eyebrow">YOUR DETAILS</p>
+          <h2 id="profile-title">Ansh Purohit</h2>
+          <div class="detail-row">
+            <span>Roll number</span>
+            <strong>05</strong>
+          </div>
+          <div class="detail-row">
+            <span>Selected domain</span>
+            <strong>Pharmacy calculator</strong>
+          </div>
+          <div class="personal-item">
+            <span class="personal-icon" aria-hidden="true">✚</span>
+            <span>
+              <small>PERSONALIZED STARTER ITEM</small>
+              <strong>Ansh Purohit_05</strong>
+            </span>
+            <strong class="personal-price">₹125.00</strong>
+          </div>
+          <p class="profile-note">Starter price = (roll number × 15) + 50</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="#home">
+      PharmaDesk <span>· PA2 Interactive JavaScript App</span>
+    </a>
+    <span>
+      Created by <strong>Ansh Purohit</strong>
+      <span class="footer-separator">|</span> Roll no. 05
+    </span>
+  </footer>
+  <noscript>
+    <p class="noscript-message">Please enable JavaScript to use the pharmacy calculator.</p>
+  </noscript>
+</body>
+
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f6">
+  <meta name="description" content="Review and print your PharmaDesk pharmacy bill.">
+  <title>Shopping Cart | PharmaDesk</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="cart.js" defer></script>
+</head>
+
+<body class="cart-document">
+  <header class="site-header">
+    <a class="brand" href="index.html#home" aria-label="PharmaDesk home">
+      <img src="images/logo.png" alt="" width="42" height="42">
+      <span class="brand-copy">
+        <strong>PharmaDesk</strong>
+        <span>PHARMACY CALCULATOR</span>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link" href="index.html#inventory" target="_self">Dashboard</a>
+      <a class="nav-link active" href="cart.html" target="_self" aria-current="page">Cart</a>
+      <a class="nav-link" href="drug-reference.html" target="_self">Drug reference</a>
+    </nav>
+    <div class="student-chip">
+      <span class="avatar" aria-hidden="true">AP</span>
+      <span>
+        <strong>Ansh Purohit</strong>
+        <small>Roll no. 05</small>
+      </span>
+    </div>
+  </header>
+
+  <main class="cart-page-shell">
+    <div class="cart-page-intro">
+      <div>
+        <p class="eyebrow">YOUR ORDER</p>
+        <h1>Shopping cart</h1>
+        <p class="welcome-copy">Review your pharmacy items and print a bill for your records.</p>
+      </div>
+      <div class="cart-page-tools">
+        <time id="cart-date" class="date-pill"></time>
+        <button id="print-bill" class="button button-primary print-button" type="button">
+          <span aria-hidden="true">▣</span> Print bill
+        </button>
+      </div>
+    </div>
+
+    <section id="cart" class="panel cart-panel cart-page-panel" aria-labelledby="cart-title">
+      <div class="cart-heading">
+        <div>
+          <p class="eyebrow">YOUR ORDER</p>
+          <div class="cart-title-row">
+            <h2 id="cart-title">Shopping cart</h2>
+            <span id="cart-count" class="list-caption">0 items</span>
+          </div>
+          <p class="panel-subtitle">Review your items and estimated total before checkout.</p>
+        </div>
+        <label class="search-box" for="cart-search">
+          <span aria-hidden="true">⌕</span>
+          <input id="cart-search" type="search" placeholder="Search cart..." aria-label="Search cart items">
+        </label>
+      </div>
+
+      <div id="cart-item-list" class="item-list" aria-live="polite"></div>
+      <table class="print-bill-table" aria-label="Pharmacy bill">
+        <thead>
+          <tr>
+            <th scope="col">Product</th>
+            <th scope="col">Quantity</th>
+            <th scope="col">Unit price</th>
+            <th scope="col">Amount</th>
+          </tr>
+        </thead>
+        <tbody id="print-bill-items"></tbody>
+        <tfoot>
+          <tr>
+            <th scope="row" colspan="3">Estimated total</th>
+            <td id="print-bill-total">₹0.00</td>
+          </tr>
+        </tfoot>
+      </table>
+      <p id="cart-empty-state" class="empty-state">
+        Your cart is empty. Add a pharmacy item from the dashboard.
+      </p>
+
+      <div class="bill-footer">
+        <div>
+          <span>Estimated total</span>
+          <small>Tax and discounts are not included</small>
+        </div>
+        <strong id="cart-total">₹0.00</strong>
+      </div>
+      <div class="list-actions cart-actions">
+        <span id="cart-save-status" class="save-status">
+          <span aria-hidden="true">●</span> Saved on this device
+        </span>
+        <button id="cart-reset" class="button button-quiet" type="button">
+          Reset to default
+        </button>
+      </div>
+    </section>
+
+    <p class="cart-disclaimer">
+      This is an estimated bill for coursework only. Confirm actual prices with your pharmacy.
+    </p>
+    <p class="print-only print-timestamp">
+      Printed from PharmaDesk on <time id="print-date"></time>
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="index.html#home">
+      PharmaDesk <span>· PA2 Interactive JavaScript App</span>
+    </a>
+    <span>
+      Created by <strong>Ansh Purohit</strong>
+      <span class="footer-separator">|</span> Roll no. 05
+    </span>
+  </footer>
+  <noscript>
+    <p class="noscript-message">Please enable JavaScript to view and print your cart.</p>
+  </noscript>
+</body>
+
+</html>
